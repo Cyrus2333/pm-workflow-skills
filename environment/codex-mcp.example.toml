@@ -1,0 +1,15 @@
+# Portable policy example. Replace placeholders locally; never commit secrets.
+
+[mcp_servers.pencil]
+command = "${PENCIL_MCP_COMMAND}"
+args = ["--app", "visual_studio_code", "--agent", "codexCLI"]
+
+# Keep legacy Computer Use entries disabled unless the corresponding binary is
+# installed and the current Codex build exposes the matching tool surface.
+[mcp_servers.cua_repl]
+command = "${CHATGPT_CUA_COMMAND}"
+enabled = false
+
+[mcp_servers.computer_use]
+command = "${COMPUTER_USE_COMMAND}"
+enabled = false
